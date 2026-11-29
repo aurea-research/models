@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark light;
+  --paper: var(--obsidian);
+  --ink: var(--ivory);
+  --quiet: var(--stone);
+  --rule: #514c42;
+  --surface: var(--carbon);
+  --signal: var(--aureate);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --paper: var(--ivory);
+    --ink: var(--obsidian);
+    --quiet: var(--ink-stone);
+    --rule: #8b8376;
+    --surface: var(--marble);
+    --signal: #765a2c;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--functional); }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--signal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 5px; }
+.skip { position: absolute; inset: 1rem auto auto 1rem; z-index: 1; background: var(--paper); padding: .6rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.frame { width: min(100% - clamp(2rem, 9vw, 10rem), 80rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--rule); }
+.bar, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 5rem; }
+.lockup { display: block; width: clamp(6rem, 13vw, 8.4rem); height: auto; }
+nav { display: flex; gap: clamp(.8rem, 3vw, 2.3rem); }
+nav a, footer a { text-decoration: none; font-size: .9rem; }
+nav a:hover, footer a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: min(48rem, 80vh); }
+.intro { padding: clamp(2rem, 6vw, 5rem) 1.7rem clamp(2rem, 6vw, 5rem) 0; }
+.eyebrow, .status, figcaption { font: 400 .72rem/1.5 var(--computational); }
+.eyebrow { color: var(--signal); text-transform: uppercase; letter-spacing: .14em; display: flex; gap: .75rem; align-items: center; margin: 0 0 1.6rem; }
+.eyebrow::before, .status span { content: ""; width: .48rem; height: .48rem; display: inline-block; background: currentColor; }
+h1, h2, h3 { font-family: var(--editorial); font-weight: 400; }
+h1 { font-size: clamp(3.2rem, 7.8vw, 8rem); line-height: .98; letter-spacing: -.055em; margin: 0; }
+h1 em { display: block; font-weight: inherit; }
+.summary { max-width: 29ch; color: var(--quiet); margin: 1.75rem 0 1.9rem; font-size: clamp(1rem, 1.4vw, 1.17rem); }
+.action { display: inline-flex; gap: 2.4rem; align-items: center; border: 1px solid var(--rule); padding: .7rem 1rem; text-decoration: none; }
+.action span, .card-link span { color: var(--signal); }
+figure { margin: 0; min-width: 0; border-left: 1px solid var(--rule); }
+.plate { background: var(--obsidian); position: relative; overflow: hidden; }
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 1.03; object-fit: contain; }
+figcaption { padding: .8rem; border-top: 1px solid var(--rule); color: var(--quiet); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; }
+.catalog { padding: clamp(2.5rem, 6vw, 5rem) 0; background: var(--surface); border-block: 1px solid var(--rule); }
+h2 { font-size: clamp(2.8rem, 5vw, 4.6rem); margin: 0 0 1.4rem; line-height: 1; letter-spacing: -.05em; }
+.families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+article { padding: 1rem clamp(.75rem, 2vw, 1.5rem) 1.2rem; border-bottom: 1px solid var(--rule); }
+article + article { border-left: 1px solid var(--rule); }
+.family-plate { background: var(--obsidian); }
+.family-plate img { display: block; width: 100%; height: auto; }
+.status { margin: 1.15rem 0 .45rem; color: var(--quiet); }
+.status span { color: var(--signal); margin-inline-end: .32rem; }
+h3 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.7rem); letter-spacing: -.045em; line-height: 1.2; }
+article p:not(.status) { color: var(--quiet); max-width: 36ch; }
+.card-link { font-size: .9rem; }
+@media (max-width: 740px) {
+  .hero, .families { grid-template-columns: 1fr; }
+  .hero { padding-bottom: 2rem; }
+  h1 { font-size: clamp(3.2rem, 11vw, 5rem); }
+  figure, article + article { border-left: 0; }
+  .plate img { max-height: 27rem; }
+  article { padding-inline: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plate img { animation: reconstruct var(--reconstruct) steps(6, end) both; }
+  @keyframes reconstruct {
+    from { clip-path: polygon(0 0, 55% 0, 55% 31%, 44% 31%, 44% 66%, 32% 66%, 32% 100%, 0 100%); }
+    to { clip-path: polygon(0 0, 100% 0, 100% 31%, 100% 31%, 100% 66%, 100% 66%, 100% 100%, 0 100%); }
+  }
+}
